@@ -151,21 +151,33 @@ export const SkillGapAnalysis: React.FC = () => {
             <div className="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-5 shadow-sm">
               <p className="font-label text-label-md text-success mb-2">Verified Strengths</p>
               <ul className="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface">
-                {skillAnalysis.strengths.map((s) => (
-                  <li key={s.competencyId}>
-                    • {s.name} ({s.currentScore}%)
+                {skillAnalysis.strengths.length > 0 ? (
+                  skillAnalysis.strengths.map((s) => (
+                    <li key={s.competencyId}>
+                      • {s.name} ({s.currentScore}%)
+                    </li>
+                  ))
+                ) : (
+                  <li className="text-light-on-surface-variant">
+                    Complete domain assessments to verify strengths within 10 pts of target.
                   </li>
-                ))}
+                )}
               </ul>
             </div>
             <div className="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-5 shadow-sm">
               <p className="font-label text-label-md text-warning mb-2">Key Weaknesses</p>
               <ul className="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface">
-                {skillAnalysis.weaknesses.slice(0, 3).map((w) => (
-                  <li key={w.competencyId}>
-                    • {w.name} ({w.currentScore}%)
+                {skillAnalysis.weaknesses.length > 0 ? (
+                  skillAnalysis.weaknesses.slice(0, 3).map((w) => (
+                    <li key={w.competencyId}>
+                      • {w.name} ({w.currentScore}%)
+                    </li>
+                  ))
+                ) : (
+                  <li className="text-light-on-surface-variant">
+                    No critical skill gaps remaining for this target role.
                   </li>
-                ))}
+                )}
               </ul>
             </div>
           </div>

@@ -184,10 +184,18 @@ export const PersonalCareerRoadmap: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-                {items.map((ms) => (
+                {items.map((ms) => {
+                  const statusLabel =
+                    ms.status === 'COMPLETED'
+                      ? 'Completed'
+                      : ms.status === 'IN_PROGRESS'
+                        ? 'In Progress'
+                        : 'Not Started';
+                  return (
                   <button
                     key={ms.id}
                     type="button"
+                    aria-label={`${ms.title} (${statusLabel}). Click to update status.`}
                     onClick={() => toggleMilestoneStatus(ms.id, ms.status)}
                     className={`text-left p-4 rounded-md border transition-colors flex flex-col justify-between gap-2 ${
                       ms.status === 'COMPLETED'
@@ -207,7 +215,7 @@ export const PersonalCareerRoadmap: React.FC = () => {
                               : 'text-light-on-surface-variant'
                         }`}
                       >
-                        {ms.status} · {ms.estimatedDuration}
+                        {statusLabel} · {ms.estimatedDuration}
                       </span>
                       <p className="font-title text-title-md text-light-on-surface mt-1">{ms.title}</p>
                       <p className="font-body text-body-sm text-light-on-surface-variant mt-1">
@@ -216,7 +224,8 @@ export const PersonalCareerRoadmap: React.FC = () => {
                     </div>
                     <span className="font-label text-label-sm text-light-secondary">Click to cycle status →</span>
                   </button>
-                ))}
+                  );
+                })}
               </div>
             </div>
           );
