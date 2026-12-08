@@ -1,0 +1,473 @@
+import type { CareerRole, EngineeringBranch, TechnicalDomain } from '../types';
+
+export const ENGINEERING_BRANCHES: EngineeringBranch[] = [
+  { id: 'EEE', code: 'EEE', name: 'Electrical & Electronics', subtitle: '6 Domains', icon: 'memory' },
+  { id: 'CSE', code: 'CSE', name: 'Computer Science', subtitle: '5 Domains', icon: 'code' },
+  { id: 'Aerospace', code: 'Aerospace', name: 'Avionics & Propulsion', subtitle: '5 Domains', icon: 'flight' },
+  { id: 'Mechanical', code: 'Mechanical', name: 'Thermal & Robotics', subtitle: '4 Domains', icon: 'settings' },
+  { id: 'Civil', code: 'Civil', name: 'Structural & Infra', subtitle: '4 Domains', icon: 'domain' },
+];
+
+export const TECHNICAL_DOMAINS: TechnicalDomain[] = [
+  // EEE
+  {
+    id: 'eee-embedded',
+    branchId: 'EEE',
+    name: 'Embedded Systems',
+    description: 'Microcontrollers, RTOS, Bare-metal C, and hardware interfaces.',
+    demandTag: 'High Industry Demand',
+  },
+  {
+    id: 'eee-iot',
+    branchId: 'EEE',
+    name: 'Internet of Things',
+    description: 'Edge telemetry, MQTT/BLE protocols, sensor nodes, and TinyML.',
+    demandTag: 'Fastest Growing',
+  },
+  {
+    id: 'eee-ev',
+    branchId: 'EEE',
+    name: 'Electric Vehicle Technology',
+    description: 'BMS, traction inverters, CAN diagnostics, and thermal control.',
+  },
+  {
+    id: 'eee-power-elec',
+    branchId: 'EEE',
+    name: 'Power Electronics',
+    description: 'DC-DC converters, PWM modulation, SiC/GaN switching topologies.',
+  },
+  {
+    id: 'eee-power-sys',
+    branchId: 'EEE',
+    name: 'Power Systems',
+    description: 'Smart grids, renewable integration, protection relays, and SCADA.',
+  },
+  {
+    id: 'eee-control',
+    branchId: 'EEE',
+    name: 'Control Systems',
+    description: 'PID tuning, state-space modeling, and closed-loop automation.',
+  },
+
+  // CSE
+  {
+    id: 'cse-aiml',
+    branchId: 'CSE',
+    name: 'Artificial Intelligence & ML',
+    description: 'Deep learning, LLM evaluation, and applied ML pipelines.',
+    demandTag: 'High Industry Demand',
+  },
+  {
+    id: 'cse-datascience',
+    branchId: 'CSE',
+    name: 'Data Science',
+    description: 'Statistical modeling, feature engineering, and analytics.',
+  },
+  {
+    id: 'cse-cyber',
+    branchId: 'CSE',
+    name: 'Cybersecurity',
+    description: 'Network security, threat modeling, and application hardening.',
+    demandTag: 'Fastest Growing',
+  },
+  {
+    id: 'cse-cloud',
+    branchId: 'CSE',
+    name: 'Cloud Computing',
+    description: 'Distributed architecture, containers, and cloud-native services.',
+  },
+  {
+    id: 'cse-swe',
+    branchId: 'CSE',
+    name: 'Software Development',
+    description: 'System design, full-stack APIs, testing, and scalable architecture.',
+  },
+
+  // Aerospace
+  {
+    id: 'aero-aero',
+    branchId: 'Aerospace',
+    name: 'Aerodynamics',
+    description: 'Airfoil analysis, compressible flow, and wind-tunnel validation.',
+  },
+  {
+    id: 'aero-propulsion',
+    branchId: 'Aerospace',
+    name: 'Propulsion',
+    description: 'Turbomachinery, rocket cycle analysis, and combustion.',
+  },
+  {
+    id: 'aero-avionics',
+    branchId: 'Aerospace',
+    name: 'Avionics',
+    description: 'Flight control computers, ARINC buses, and sensor fusion.',
+    demandTag: 'High Industry Demand',
+  },
+  {
+    id: 'aero-flight',
+    branchId: 'Aerospace',
+    name: 'Flight Mechanics',
+    description: 'Stability derivatives, trajectory optimization, and guidance.',
+  },
+  {
+    id: 'aero-cfd',
+    branchId: 'Aerospace',
+    name: 'Computational Fluid Dynamics',
+    description: 'Meshing, RANS turbulence models, and solver verification.',
+  },
+
+  // Mechanical
+  {
+    id: 'mech-robotics',
+    branchId: 'Mechanical',
+    name: 'Robotics',
+    description: 'Kinematics, ROS2, actuator control, and path planning.',
+    demandTag: 'Fastest Growing',
+  },
+  {
+    id: 'mech-cad',
+    branchId: 'Mechanical',
+    name: 'CAD/CAE',
+    description: 'Parametric modeling, FEA structural simulation, and GD&T.',
+  },
+  {
+    id: 'mech-mfg',
+    branchId: 'Mechanical',
+    name: 'Manufacturing',
+    description: 'CNC toolpaths, additive manufacturing, and Six Sigma.',
+  },
+  {
+    id: 'mech-auto',
+    branchId: 'Mechanical',
+    name: 'Automotive Engineering',
+    description: 'Vehicle dynamics, chassis design, and powertrain systems.',
+  },
+
+  // Civil
+  {
+    id: 'civil-struct',
+    branchId: 'Civil',
+    name: 'Structural Engineering',
+    description: 'Seismic analysis, steel/RC design, and ETABS modeling.',
+  },
+  {
+    id: 'civil-geotech',
+    branchId: 'Civil',
+    name: 'Geotechnical Engineering',
+    description: 'Soil mechanics, foundation design, and slope stability.',
+  },
+  {
+    id: 'civil-transport',
+    branchId: 'Civil',
+    name: 'Transportation Engineering',
+    description: 'Traffic flow modeling, pavement design, and transit planning.',
+  },
+  {
+    id: 'civil-const',
+    branchId: 'Civil',
+    name: 'Construction Management',
+    description: 'BIM workflows, Primavera scheduling, and cost estimation.',
+    demandTag: 'High Industry Demand',
+  },
+];
+
+export const CAREER_ROLES: CareerRole[] = [
+  // EEE Roles
+  {
+    id: 'role-embedded-eng',
+    branchId: 'EEE',
+    domainIds: ['eee-embedded', 'eee-iot'],
+    title: 'Embedded Systems Engineer',
+    subtitle: 'Firmware · RTOS · Edge Telemetry',
+    description:
+      'Designs, writes, and validates real-time firmware for ARM Cortex-M microcontrollers, integrating sensor drivers, low-power modes, and Edge AI inference pipelines.',
+    benchmarks: [
+      {
+        competencyId: 'comp-emb-c',
+        name: 'Embedded C & Register Programming',
+        category: 'CORE',
+        targetScore: 90,
+        importance: 'CRITICAL',
+        prerequisites: ['C Pointers', 'Digital Logic'],
+        industryRelevance: 'Verified via bare-metal peripheral drivers and memory-safe register access.',
+      },
+      {
+        competencyId: 'comp-rtos',
+        name: 'FreeRTOS & Task Scheduling',
+        category: 'CORE',
+        targetScore: 85,
+        importance: 'CRITICAL',
+        prerequisites: ['Embedded C & Register Programming'],
+        industryRelevance: 'Production firmware requires deterministic multi-tasking without priority inversion.',
+      },
+      {
+        competencyId: 'comp-tinyml',
+        name: 'Edge AI / TinyML Quantization',
+        category: 'TOOL',
+        targetScore: 80,
+        importance: 'HIGH',
+        prerequisites: ['Python', 'Embedded C & Register Programming'],
+        industryRelevance: 'Modern IoT and automotive ECUs run INT8 inference locally on Cortex-M4/M7.',
+      },
+      {
+        competencyId: 'comp-protocols',
+        name: 'Communication Buses (SPI / I2C / CAN)',
+        category: 'PROTOCOL',
+        targetScore: 82,
+        importance: 'HIGH',
+        prerequisites: ['Digital & Analog Electronics'],
+        industryRelevance: 'Essential for sensor integration, DMA transfers, and automotive diagnostics.',
+      },
+      {
+        competencyId: 'comp-hw-debug',
+        name: 'Hardware Debugging & Logic Analysis',
+        category: 'TOOL',
+        targetScore: 80,
+        importance: 'HIGH',
+        prerequisites: ['Digital & Analog Electronics'],
+        industryRelevance: 'Oscilloscope, SWD/JTAG, and logic analyzer bring-up speed up board validation.',
+      },
+      {
+        competencyId: 'comp-electronics',
+        name: 'Digital & Analog Electronics',
+        category: 'CORE',
+        targetScore: 85,
+        importance: 'MEDIUM',
+        prerequisites: ['Circuit Theory'],
+        industryRelevance: 'Foundation for reading schematics, pull-ups, and ADC signal conditioning.',
+      },
+    ],
+  },
+  {
+    id: 'role-ev-firmware',
+    branchId: 'EEE',
+    domainIds: ['eee-ev', 'eee-power-elec', 'eee-embedded'],
+    title: 'EV Powertrain & BMS Engineer',
+    subtitle: 'BMS · CAN-FD · Power Electronics',
+    description:
+      'Develops Battery Management System algorithms, CAN-FD vehicle telemetry, and closed-loop motor/inverter control firmware.',
+    benchmarks: [
+      {
+        competencyId: 'comp-emb-c',
+        name: 'Embedded C & Register Programming',
+        category: 'CORE',
+        targetScore: 85,
+        importance: 'CRITICAL',
+        prerequisites: ['C Pointers'],
+        industryRelevance: 'Safety-critical BMS firmware requires MISRA-compliant C.',
+      },
+      {
+        competencyId: 'comp-protocols',
+        name: 'Communication Buses (SPI / I2C / CAN)',
+        category: 'PROTOCOL',
+        targetScore: 88,
+        importance: 'CRITICAL',
+        prerequisites: ['Digital & Analog Electronics'],
+        industryRelevance: 'CAN/CAN-FD is the backbone of EV battery and inverter telemetry.',
+      },
+      {
+        competencyId: 'comp-power-elec',
+        name: 'Power Electronics & PWM Control',
+        category: 'CORE',
+        targetScore: 85,
+        importance: 'HIGH',
+        prerequisites: ['Digital & Analog Electronics'],
+        industryRelevance: 'Governs DC-DC conversion and traction inverter switching.',
+      },
+      {
+        competencyId: 'comp-rtos',
+        name: 'FreeRTOS & Task Scheduling',
+        category: 'CORE',
+        targetScore: 80,
+        importance: 'HIGH',
+        prerequisites: ['Embedded C & Register Programming'],
+        industryRelevance: 'Deterministic fault-handling tasks for thermal and cell-balancing loops.',
+      },
+    ],
+  },
+  // CSE Roles
+  {
+    id: 'role-ml-eng',
+    branchId: 'CSE',
+    domainIds: ['cse-aiml', 'cse-datascience'],
+    title: 'AI / ML Systems Engineer',
+    subtitle: 'PyTorch · LLM Pipelines · MLOps',
+    description:
+      'Builds, evaluates, and deploys production machine learning and LLM-backed services with measurable latency, accuracy, and reliability.',
+    benchmarks: [
+      {
+        competencyId: 'comp-py-dsa',
+        name: 'Python & Algorithmic Problem Solving',
+        category: 'CORE',
+        targetScore: 88,
+        importance: 'CRITICAL',
+        prerequisites: ['Data Structures'],
+        industryRelevance: 'Core for data pipelines, vectorization, and clean production services.',
+      },
+      {
+        competencyId: 'comp-ml-modeling',
+        name: 'Machine Learning & Model Evaluation',
+        category: 'CORE',
+        targetScore: 86,
+        importance: 'CRITICAL',
+        prerequisites: ['Linear Algebra', 'Probability'],
+        industryRelevance: 'Preventing data leakage, calibrating metrics, and error analysis.',
+      },
+      {
+        competencyId: 'comp-cloud-mlops',
+        name: 'Cloud Deployment & Containerization',
+        category: 'TOOL',
+        targetScore: 80,
+        importance: 'HIGH',
+        prerequisites: ['Linux', 'APIs'],
+        industryRelevance: 'Serving models reliably with Docker, CI/CD, and observability.',
+      },
+      {
+        competencyId: 'comp-sys-design',
+        name: 'Distributed System Design',
+        category: 'CORE',
+        targetScore: 78,
+        importance: 'HIGH',
+        prerequisites: ['Databases', 'Networking'],
+        industryRelevance: 'Scaling inference queues, caching, and vector retrieval.',
+      },
+    ],
+  },
+  {
+    id: 'role-fullstack-cloud',
+    branchId: 'CSE',
+    domainIds: ['cse-swe', 'cse-cloud', 'cse-cyber'],
+    title: 'Cloud Full-Stack Engineer',
+    subtitle: 'TypeScript · APIs · Cloud Security',
+    description:
+      'Architects accessible web applications, resilient REST/GraphQL APIs, and secure cloud-native deployments.',
+    benchmarks: [
+      {
+        competencyId: 'comp-py-dsa',
+        name: 'Algorithms & Data Structures',
+        category: 'CORE',
+        targetScore: 85,
+        importance: 'CRITICAL',
+        prerequisites: ['Programming Basics'],
+        industryRelevance: 'Core technical screening and efficient backend logic.',
+      },
+      {
+        competencyId: 'comp-sys-design',
+        name: 'API & Database Architecture',
+        category: 'CORE',
+        targetScore: 85,
+        importance: 'CRITICAL',
+        prerequisites: ['SQL', 'HTTP'],
+        industryRelevance: 'Designing normalized schemas, indexes, and low-latency endpoints.',
+      },
+      {
+        competencyId: 'comp-cloud-mlops',
+        name: 'Cloud & CI/CD Workflows',
+        category: 'TOOL',
+        targetScore: 82,
+        importance: 'HIGH',
+        prerequisites: ['Git', 'Linux'],
+        industryRelevance: 'Automated testing, container builds, and zero-downtime deploys.',
+      },
+    ],
+  },
+  // Aerospace
+  {
+    id: 'role-avionics-eng',
+    branchId: 'Aerospace',
+    domainIds: ['aero-avionics', 'aero-flight'],
+    title: 'Avionics & Flight Controls Engineer',
+    subtitle: 'ARINC-429 · Sensor Fusion · GNC',
+    description:
+      'Designs flight-control software, IMU/GPS sensor fusion, and deterministic avionics bus architectures.',
+    benchmarks: [
+      {
+        competencyId: 'comp-avionics-bus',
+        name: 'Avionics Buses & Flight Software',
+        category: 'PROTOCOL',
+        targetScore: 86,
+        importance: 'CRITICAL',
+        prerequisites: ['Digital Systems'],
+        industryRelevance: 'DO-178C-aligned deterministic flight computer communication.',
+      },
+      {
+        competencyId: 'comp-flight-gnc',
+        name: 'Flight Dynamics & Sensor Fusion',
+        category: 'CORE',
+        targetScore: 84,
+        importance: 'CRITICAL',
+        prerequisites: ['Linear Algebra', 'Control Theory'],
+        industryRelevance: 'Kalman filtering and stability augmentation for UAV/aircraft.',
+      },
+      {
+        competencyId: 'comp-cfd-sim',
+        name: 'Aerodynamic Modeling & Simulation',
+        category: 'TOOL',
+        targetScore: 78,
+        importance: 'HIGH',
+        prerequisites: ['Fluid Mechanics'],
+        industryRelevance: 'Validating control surfaces across flight envelopes.',
+      },
+    ],
+  },
+  // Mechanical
+  {
+    id: 'role-robotics-eng',
+    branchId: 'Mechanical',
+    domainIds: ['mech-robotics', 'mech-cad'],
+    title: 'Robotics & Mechatronics Engineer',
+    subtitle: 'ROS2 · Kinematics · CAD/FEA',
+    description:
+      'Integrates mechanical actuators, inverse kinematics, and ROS2 control stacks for autonomous systems.',
+    benchmarks: [
+      {
+        competencyId: 'comp-ros-kinematics',
+        name: 'Robot Kinematics & ROS2 Control',
+        category: 'CORE',
+        targetScore: 86,
+        importance: 'CRITICAL',
+        prerequisites: ['Mechanics', 'C++/Python'],
+        industryRelevance: 'Motion planning and real-time manipulator control.',
+      },
+      {
+        competencyId: 'comp-cad-fea',
+        name: 'CAD Modeling & FEA Validation',
+        category: 'TOOL',
+        targetScore: 84,
+        importance: 'HIGH',
+        prerequisites: ['Strength of Materials'],
+        industryRelevance: 'Ensuring structural stiffness and manufacturability (GD&T).',
+      },
+    ],
+  },
+  // Civil
+  {
+    id: 'role-structural-bim',
+    branchId: 'Civil',
+    domainIds: ['civil-struct', 'civil-const'],
+    title: 'Structural & BIM Engineer',
+    subtitle: 'Seismic Design · ETABS · BIM',
+    description:
+      'Performs seismic/load-path structural analysis and coordinates 4D BIM construction workflows.',
+    benchmarks: [
+      {
+        competencyId: 'comp-struct-analysis',
+        name: 'Structural & Seismic Analysis',
+        category: 'CORE',
+        targetScore: 86,
+        importance: 'CRITICAL',
+        prerequisites: ['Structural Mechanics'],
+        industryRelevance: 'IS/Eurocode compliance for multi-story RC and steel frames.',
+      },
+      {
+        competencyId: 'comp-bim-sched',
+        name: 'BIM Coordination & Scheduling',
+        category: 'TOOL',
+        targetScore: 82,
+        importance: 'HIGH',
+        prerequisites: ['Construction Methods'],
+        industryRelevance: 'Clash detection and critical-path scheduling on large infra.',
+      },
+    ],
+  },
+];
